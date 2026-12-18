@@ -342,3 +342,22 @@ const PROMOCIONES = [
     agotado: false,
   },
 ];
+
+/* =====================================================================
+   ARMA TU COMBO
+   ---------------------------------------------------------------------
+   El cliente elige un combo y lo llena con los decants que quiera de la
+   lista DECANTS (puede repetir una fragancia).
+   cantidad:  cuántos decants lleva el combo
+   ml:        tamaño de cada decant (tiene que existir en PRECIOS_DECANTS)
+   precio:    precio de todo el combo
+   Para quitar un combo, borra su línea. Con la lista vacía, el apartado
+   desaparece de la página.
+   ===================================================================== */
+
+const COMBOS = [
+  { cantidad: 4, ml: 10, precio: 100 },
+  { cantidad: 4, ml: 5, precio: 60 },
+  { cantidad: 10, ml: 3, precio: 105 },
+  { cantidad: 6, ml: 5, precio: 89 },
+];
