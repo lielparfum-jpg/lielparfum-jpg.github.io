@@ -492,8 +492,16 @@ html:has(.visor[open]){background:#100d0a}
 .d-vacio svg{width:46px;height:46px;color:#cfc6b8;margin-bottom:10px}
 .d-vacio p{margin:0 0 20px}
 .datos label{display:block;font-size:14px;margin-bottom:12px}
-.datos input,.datos textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
-.datos input:focus,.datos textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.datos input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.datos input:focus{outline:none;border-color:var(--ink);background:#fff}
+.envios{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0;min-width:0}
+.envios legend{padding:0;margin-bottom:6px;font-size:14px}
+.envios label{position:relative;flex:1 1 auto;margin:0;cursor:pointer}
+.envios input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.envios span{display:grid;place-items:center;min-height:46px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.envios label:hover span{border-color:var(--muted)}
+.envios input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.envios input:focus-visible + span{outline:2px solid var(--gold-ink);outline-offset:2px}
 .d-pie{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .total span{color:var(--muted)}
@@ -881,7 +889,7 @@ html:has(.visor[open]){background:#100d0a}
         <p class="etq">Tus datos (opcional)</p>
         <label>Nombre<input name="nombre" autocomplete="name"></label>
         <label>Ciudad o zona de entrega<input name="zona" autocomplete="address-level2"></label>
-        <label>Comentarios<textarea name="nota" rows="2" placeholder="Ej: es para regalo"></textarea></label>
+        <fieldset class="envios" id="envios"></fieldset>
       </form>
     </div>
     <div class="d-pie" id="d-pie">
@@ -1806,7 +1814,11 @@ html:has(.visor[open]){background:#100d0a}
   const CLAVE_DATOS = 'datos-' + (slug(T.nombre) || 'tienda');
   const form = $('#datos');
   const datos = leer(CLAVE_DATOS, {});
-  ['nombre', 'zona', 'nota'].forEach(n => { if (typeof datos[n] === 'string') form.elements[n].value = datos[n]; });
+  const envios = Array.isArray(T.envios) ? T.envios.filter(Boolean) : [];
+  $('#envios').hidden = !envios.length;
+  $('#envios').innerHTML = '<legend>Opciones de envío</legend>' + envios.map(o =>
+    `<label><input type="radio" name="envio" value="${esc(o)}"${datos.envio === o ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('');
+  ['nombre', 'zona'].forEach(n => { if (typeof datos[n] === 'string') form.elements[n].value = datos[n]; });
   form.addEventListener('input', () => escribir(CLAVE_DATOS, Object.fromEntries(new FormData(form))));
   form.addEventListener('submit', e => e.preventDefault());
 
@@ -1825,7 +1837,7 @@ html:has(.visor[open]){background:#100d0a}
       '',
       '*Total: ' + fmt(total) + '*',
     ];
-    const extra = [['Nombre', val('nombre')], ['Entrega en', val('zona')], ['Comentarios', val('nota')]].filter(x => x[1]);
+    const extra = [['Nombre', val('nombre')], ['Entrega en', val('zona')], ['Envío', val('envio')]].filter(x => x[1]);
     if (extra.length) msg.push('', ...extra.map(([k, v]) => k + ': ' + v));
     msg.push('', '¿Me confirman disponibilidad y forma de pago? ¡Gracias!');
     window.open(linkWa(msg.join('\n')), '_blank', 'noopener');

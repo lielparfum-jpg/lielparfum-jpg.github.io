@@ -38,6 +38,9 @@ const TIENDA = {
     texto: "a las 10 primeras compras",
   },
 
+  // Opciones de envío que el cliente elige en el carrito (llegan en el mensaje de WhatsApp).
+  envios: ["Contraentrega", "Motorizado", "Shalom"],
+
   // Redes sociales (deja "" las que no uses)
   instagram: "",   // ej: "https://instagram.com/tutienda"
   tiktok: "",      // ej: "https://tiktok.com/@tutienda"
