@@ -268,7 +268,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .polaroid small .verificado{display:inline-block;width:14px;height:14px;margin-left:3px;vertical-align:-2px}
 /* 4 o más artistas: tablero de fotos en filas (en vez del abanico) */
 .con-artistas .dec-intro{grid-template-columns:1fr 1.1fr}
-.con-artistas .polaroids:not(.muchas){--w:225px;height:500px}
+.con-artistas .polaroids:not(.muchas){--w:min(225px,40%);height:clamp(370px,39vw,500px)}
+.con-artistas .polaroids:not(.muchas) figcaption{font-size:clamp(17px,1.9vw,23px);white-space:nowrap}
+.con-artistas .polaroids:not(.muchas) small{font-size:clamp(9px,1vw,12px);letter-spacing:-.01em}
 .polaroids.muchas{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 12px;height:auto;padding:14px 0 6px}
 .polaroids.muchas .polaroid{position:relative;left:auto;top:auto;width:calc(33.333% - 12px);max-width:200px}
 .polaroids.muchas .polaroid figcaption{font-size:20px}
@@ -549,7 +551,7 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   .dec-tamanos{gap:22px}
   .polaroids{height:340px;--w:146px;--k:.74}
   .con-artistas .dec-intro{grid-template-columns:1fr}
-  .con-artistas .polaroids:not(.muchas){--w:150px;height:350px}
+  .con-artistas .polaroids:not(.muchas){--w:min(150px,40%);height:300px}
   /* En celular: fila que se desliza con el dedo */
   .polaroids.muchas{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:14px;margin:0 -20px;padding:22px 20px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .polaroids.muchas::-webkit-scrollbar{display:none}
@@ -1061,7 +1063,7 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   const polaroids = carga => {
     const n = artistas.length, giros = [-8, 4, -3, 9, -5], alturas = n === 1 ? [10] : [74, 0, 88, 24, 56];
     return artistas.map((a, i) => `
-      <figure class="polaroid" tabindex="0" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${n - Math.abs(i - (n - 1) / 2) | 0}">
+      <figure class="polaroid" tabindex="0" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
         <span class="cinta-adhesiva" aria-hidden="true"></span>
         <img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125">
         <figcaption>${esc(a.nombre)}${a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : ''}</figcaption>
