@@ -155,13 +155,14 @@ const PRODUCTOS = [
    foto:     ruta a la foto vertical, por ejemplo "img/artistas/dekan.jpg"
    completa: ruta a la foto sin recortar, que se abre al tocarla (si no la pones, se abre "foto")
    video:    opcional: clip corto .mp4 sin sonido que se mueve como un GIF encima de la foto
-   videoCompleto: opcional: el mismo clip sin recortar, para cuando se abre la foto
+   videoCompleto: opcional: el clip sin recortar, para cuando se abre la foto
+   sonido:   true = el videoCompleto tiene audio: suena al abrir la foto y sale el botón para silenciarlo
    verificado: true = muestra el check azul de cuenta verificada junto al @
    Para agregar otro artista, copia un bloque { ... } y cambia sus datos.
    ===================================================================== */
 
 const ARTISTAS = [
-  { nombre: "Jhon LMS", usuario: "@jhonlmss", verificado: true, foto: "img/artistas/jhon-lms.jpg", completa: "img/artistas/completas/jhon-lms.jpg", video: "img/artistas/jhon-lms.mp4", videoCompleto: "img/artistas/completas/jhon-lms.mp4" },
+  { nombre: "Jhon LMS", usuario: "@jhonlmss", verificado: true, foto: "img/artistas/jhon-lms.jpg", completa: "img/artistas/completas/jhon-lms.jpg", video: "img/artistas/jhon-lms.mp4", videoCompleto: "img/artistas/completas/jhon-lms.mp4", sonido: true },
   { nombre: "Dekan", usuario: "@dekan.official_", verificado: true, foto: "img/artistas/dekan.jpg", completa: "img/artistas/completas/dekan.jpg" },
   { nombre: "Biem & Xvnder", usuario: "@_.biem · @xvnder12", verificado: true, foto: "img/artistas/biem-xvnder.jpg", completa: "img/artistas/completas/biem-xvnder.jpg" },
 ];

@@ -266,9 +266,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e8dfd0}
 .foto-art{position:relative;display:block}
 /* Clip corto (tipo GIF) encima de la foto: aparece recién cuando ya se está moviendo */
-.foto-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.foto-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .foto-video.lista{opacity:1}
-.ampliar{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(23,19,15,.62);color:#fff}
+.ampliar{position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .ampliar svg{width:15px;height:15px}
 .polaroid figcaption{padding:10px 4px 12px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
 .polaroid small{display:block;margin-top:2px;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--gold-ink)}
@@ -426,6 +426,9 @@ html:has(.visor[open]){background:#100d0a}
 .visor figcaption small{display:block;margin-top:4px;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--gold)}
 .visor .verificado{display:inline-block;width:15px;height:15px;margin-left:4px;vertical-align:-2px}
 .visor .cerrar{color:var(--ink)}
+.visor .sonido{position:absolute;top:12px;left:12px;z-index:2;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;font-weight:500}
+.visor .sonido:hover{background:#fff}
+.visor .sonido svg{width:20px;height:20px}
 .visor .flecha{position:absolute;z-index:2;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink)}
 .visor .flecha:hover{background:#fff}
 .visor .flecha svg{width:22px;height:22px}
@@ -522,7 +525,7 @@ html:has(.visor[open]){background:#100d0a}
   .hero-artistas .polaroid{top:0;left:calc((100% - var(--w)) / 2);padding:6px 6px 0;transition:none}
   .hero-artistas .polaroid figcaption{padding:6px 0 8px;font-size:20px;white-space:nowrap}
   .hero-artistas .polaroid small{font-size:10.5px;letter-spacing:-.01em}
-  .ampliar{right:6px;bottom:6px;width:26px;height:26px}
+  .ampliar{left:6px;bottom:6px;width:26px;height:26px}
   .ampliar svg{width:13px;height:13px}
   .hero-artistas .verificado{width:11px;height:11px;margin-left:2px}
   .hero-artistas .cinta-adhesiva{top:-8px;width:50px;height:16px}
@@ -666,6 +669,8 @@ html:has(.visor[open]){background:#100d0a}
   <symbol id="i-bolsa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
   <symbol id="i-buscar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
   <symbol id="i-ampliar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500H4Z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.300a8 8 0 0 1 0 11.400"/></g></symbol>
+  <symbol id="i-silencio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.500L12 18.500V5.500L7.500 9.500H4Z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/></g></symbol>
   <symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></g></symbol>
@@ -821,8 +826,9 @@ html:has(.visor[open]){background:#100d0a}
 
 <dialog class="visor" id="visor" aria-label="Foto completa">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar foto"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <button type="button" class="sonido" id="v-sonido" hidden><svg aria-hidden="true"><use href="#i-sonido"/></svg><span></span></button>
   <button type="button" class="flecha ant" data-paso="-1" aria-label="Artista anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button>
-  <figure><span class="v-marco"><img id="v-img" alt=""><video class="foto-video" id="v-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><figcaption id="v-pie" aria-live="polite"></figcaption></figure>
+  <figure><span class="v-marco"><img id="v-img" alt=""><video class="foto-video" id="v-video" loop playsinline preload="none" tabindex="-1"></video></span><figcaption id="v-pie" aria-live="polite"></figcaption></figure>
   <button type="button" class="flecha sig" data-paso="1" aria-label="Artista siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
 </dialog>
 
@@ -1101,17 +1107,31 @@ html:has(.visor[open]){background:#100d0a}
   const polaroids = carga => {
     const n = artistas.length, giros = [-8, 4, -3, 9, -5], alturas = n === 1 ? [10] : [74, 0, 88, 24, 56];
     return artistas.map((a, i) => `
-      <figure class="polaroid" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver la foto completa de ${esc(a.nombre)}" data-artista="${i}" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
+      <figure class="polaroid" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${a.sonido ? 'Ver el video con sonido de' : 'Ver la foto completa de'} ${esc(a.nombre)}" data-artista="${i}" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
         <span class="cinta-adhesiva" aria-hidden="true"></span>
-        <span class="foto-art"><img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125">${a.video ? `<video class="foto-video clip" data-src="${esc(a.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}<span class="ampliar" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span></span>
+        <span class="foto-art"><img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125">${a.video ? `<video class="foto-video clip" data-src="${esc(a.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}<span class="ampliar" aria-hidden="true"><svg><use href="#${a.sonido ? 'i-sonido' : 'i-ampliar'}"/></svg></span></span>
         <figcaption>${esc(a.nombre)}${a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : ''}</figcaption>
       </figure>`).join('');
   };
   // Al tocar una foto se abre completa (sin recortar); con las flechas o deslizando se pasa a la siguiente.
   const visor = $('#visor'), vVideo = $('#v-video');
   let enVisor = 0;
-  // Los clips van sin sonido y en bucle. Si el celular no los deja arrancar (ahorro de batería), se queda la foto.
+  // Los clips de las fotos van sin sonido y en bucle. Si el celular no los deja arrancar (ahorro de batería), se queda la foto.
   const reproducir = v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); };
+  // Los navegadores solo dejan sonar un video después de un toque: por eso el sonido va en la foto abierta.
+  let silencio = false;
+  const botonSonido = () => {
+    $('#v-sonido use').setAttribute('href', vVideo.muted ? '#i-silencio' : '#i-sonido');
+    $('#v-sonido span').textContent = vVideo.muted ? 'Poner sonido' : 'Quitar sonido';
+  };
+  const reproducirConSonido = () => {
+    vVideo.muted = silencio;
+    botonSonido();
+    const p = vVideo.play();
+    if (p) p.catch(e => { if (e.name === 'NotAllowedError' && !vVideo.muted) { reproducir(vVideo); botonSonido(); } });
+  };
+  $('#v-sonido').addEventListener('click', () => { silencio = !vVideo.muted; vVideo.muted = silencio; botonSonido(); });
+  document.addEventListener('visibilitychange', () => { if (visor.open && vVideo.getAttribute('src')) { if (document.hidden) vVideo.pause(); else vVideo.play().catch(() => {}); } });
   const soltarVideo = () => { vVideo.classList.remove('lista'); vVideo.pause(); vVideo.removeAttribute('src'); vVideo.load(); };
   document.addEventListener('playing', e => { if (e.target.matches('.foto-video')) e.target.classList.add('lista'); }, true);
   const mostrarFoto = i => {
@@ -1121,7 +1141,8 @@ html:has(.visor[open]){background:#100d0a}
     img.src = a.completa || a.foto;
     img.alt = a.nombre + ' con Liel Parfum';
     soltarVideo();
-    if (a.videoCompleto) { vVideo.src = a.videoCompleto; reproducir(vVideo); }
+    $('#v-sonido').hidden = !(a.videoCompleto && a.sonido);
+    if (a.videoCompleto) { vVideo.src = a.videoCompleto; if (a.sonido) reproducirConSonido(); else reproducir(vVideo); }
     $('#v-pie').innerHTML = esc(a.nombre) + (a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : '');
   };
   const abrirFoto = i => {
@@ -1142,7 +1163,7 @@ html:has(.visor[open]){background:#100d0a}
     visor.addEventListener('click', e => {
       const b = e.target.closest('[data-paso]');
       if (b) mostrarFoto(enVisor + +b.dataset.paso);
-      else if (!e.target.closest('.v-marco,figcaption')) visor.close();
+      else if (!e.target.closest('.v-marco,figcaption,.sonido')) visor.close();
     });
     visor.addEventListener('keydown', e => {
       if (artistas.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) mostrarFoto(enVisor + (e.key === 'ArrowRight' ? 1 : -1));
