@@ -368,3 +368,24 @@ const COMBOS = [
   { cantidad: 10, ml: 3, precio: 105 },
   { cantidad: 6, ml: 5, precio: 89 },
 ];
+
+/* =====================================================================
+   CUPONES
+   ---------------------------------------------------------------------
+   El cliente escribe el código en el carrito. Se usa uno por pedido y una
+   sola vez por cliente. El código te llega en el mensaje de WhatsApp:
+   antes de aceptarlo, busca en el chat si esa persona ya lo usó.
+   codigo:     lo que escribe el cliente (da igual mayúsculas o minúsculas)
+   texto:      lo que gana, se ve en el carrito y en el mensaje
+   descuento:  porcentaje que se resta de toda la compra (0 = no baja el precio)
+   envio:      opcional: solo vale con esa opción de envío (igual que en "envios")
+   nota:       opcional: una aclaración corta para el cliente
+   activo:     false = el cupón deja de funcionar
+   ===================================================================== */
+
+const CUPONES = [
+  { codigo: "JHONLMS", texto: "7% de descuento en toda la tienda", descuento: 7, activo: true },
+  { codigo: "DEKANLMS", texto: "Envío gratis a Lima Sur", descuento: 0, nota: "Vale solo si tu entrega es en Lima Sur.", activo: true },
+  { codigo: "XVNDER12", texto: "40% de descuento en tu envío por Shalom", descuento: 0, envio: "Shalom", activo: true },
+  { codigo: "BIEM", texto: "1 decant de 3 ml de regalo", descuento: 0, nota: "Coordinamos cuál por WhatsApp.", activo: true },
+];

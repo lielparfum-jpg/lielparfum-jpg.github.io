@@ -503,6 +503,23 @@ html:has(.visor[open]){background:#100d0a}
 .envios input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
 .envios input:focus-visible + span{outline:2px solid var(--gold-ink);outline-offset:2px}
 .d-pie{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
+.cupon{margin-top:22px}
+.cupon label{display:block;margin-bottom:6px;font-size:14px}
+.cupon-fila{display:flex;gap:8px}
+.cupon-fila input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.cupon-fila input::placeholder{letter-spacing:0;text-transform:none}
+.cupon-fila input:focus{outline:none;border-color:var(--ink);background:#fff}
+.cupon-fila .btn{padding:0 20px;border-radius:10px}
+.cupon-ok{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px dashed var(--gold-ink);border-radius:10px;background:#fbf4e4}
+.cupon-ok b{display:block;letter-spacing:.06em}
+.cupon-ok span{display:block;font-size:14px;line-height:1.35}
+.cupon-msg{margin:8px 0 0;font-size:13px;line-height:1.4;color:#8a2f1b}
+.cupon-msg.nota{color:var(--muted)}
+.linea{display:flex;justify-content:space-between;gap:14px;margin-bottom:6px;font-size:14px}
+.linea.desc{color:var(--gold-ink);font-weight:500}
+.linea span:first-child{white-space:nowrap}
+.linea span:last-child{text-align:right}
+.linea.falta{color:#8a2f1b}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .total span{color:var(--muted)}
 .total b{font-size:24px;font-weight:600}
@@ -885,6 +902,14 @@ html:has(.visor[open]){background:#100d0a}
       </div>
       <ul class="items" id="items"></ul>
       <button type="button" class="vaciar" id="vaciar">Vaciar carrito</button>
+      <form class="cupon" id="cupon" novalidate>
+        <div id="cupon-entrada">
+          <label for="cupon-codigo">¿Tienes un cupón?</label>
+          <div class="cupon-fila"><input id="cupon-codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Escribe tu código"><button type="submit" class="btn btn-negro">Aplicar</button></div>
+        </div>
+        <div class="cupon-ok" id="cupon-ok" hidden><div><b id="cupon-nombre"></b><span id="cupon-texto"></span></div><button type="button" class="quitar" id="cupon-quitar">Quitar</button></div>
+        <p class="cupon-msg" id="cupon-msg" role="status" hidden></p>
+      </form>
       <form class="datos" id="datos">
         <p class="etq">Tus datos (opcional)</p>
         <label>Nombre<input name="nombre" autocomplete="name"></label>
@@ -894,6 +919,8 @@ html:has(.visor[open]){background:#100d0a}
     </div>
     <div class="d-pie" id="d-pie">
       <p class="alerta" id="alerta" hidden>Aún no está configurado el número de WhatsApp de la tienda (archivo productos.js). WhatsApp se abrirá para que elijas el contacto.</p>
+      <div class="linea" id="l-subtotal" hidden><span>Subtotal</span><span></span></div>
+      <div class="linea desc" id="l-cupon" hidden><span></span><span></span></div>
       <div class="total"><span>Total</span><b id="total"></b></div>
       <button type="button" class="btn btn-wa" id="enviar"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
       <p class="nota-pago">No pagas aquí: el pago y la entrega se coordinan por WhatsApp.</p>
@@ -1755,6 +1782,70 @@ html:has(.visor[open]){background:#100d0a}
     notificar(porId[id].nombre + ' (' + nombrePres(porId[id], pres) + ') agregado', 'Ver carrito', abrirCarrito);
   }
 
+  // ---------- Cupones ----------
+  // Uno por pedido y una sola vez por cliente: al enviar el pedido el código queda usado en este celular.
+  // (El mismo pedido sí se puede volver a enviar, por si el cliente cerró WhatsApp sin mandarlo.)
+  const limpiarCodigo = s => String(s || '').toUpperCase().replace(/\s+/g, '');
+  const cupones = (typeof CUPONES !== 'undefined' && Array.isArray(CUPONES) ? CUPONES : [])
+    .filter(k => k && k.codigo && k.activo !== false).map(k => ({ ...k, codigo: limpiarCodigo(k.codigo), descuento: Math.max(0, Math.min(100, Number(k.descuento) || 0)) }));
+  const CLAVE_CUPON = 'cupon-' + (slug(T.nombre) || 'tienda'), CLAVE_USADOS = 'cupones-usados-' + (slug(T.nombre) || 'tienda');
+  const firma = () => carrito.map(it => it.id + '|' + it.pres + 'x' + it.cant).sort().join(';');
+  const cuponUsado = cod => { const u = leer(CLAVE_USADOS, {}); return Object.prototype.hasOwnProperty.call(u, cod) && u[cod] !== firma(); };
+  const subtotal = () => lineas().reduce((s, l) => s + l.precio * l.cant, 0);
+  const envioElegido = () => String(new FormData($('#datos')).get('envio') || '');
+  let cupon = cupones.find(k => k.codigo === leer(CLAVE_CUPON, '')) || null;
+
+  // Cuenta del pedido: { sub, desc, total, cupon (solo si vale para este pedido) }
+  function cuenta() {
+    const sub = subtotal(), f = 10 ** DEC;
+    const vale = cupon && !cuponUsado(cupon.codigo) && (!cupon.envio || envioElegido() === cupon.envio) ? cupon : null;
+    const desc = vale ? Math.round(sub * vale.descuento / 100 * f) / f : 0;
+    return { sub, desc, total: sub - desc, cupon: vale };
+  }
+  const avisoCupon = (texto, nota) => { const m = $('#cupon-msg'); m.textContent = texto || ''; m.hidden = !texto; m.classList.toggle('nota', !!nota); };
+  const USADO = 'Ya usaste este cupón: cada código vale una sola vez por cliente.';
+  function ponerCupon(k) { cupon = k; escribir(CLAVE_CUPON, k ? k.codigo : ''); }
+  function pintarCupon() {
+    $('#cupon').hidden = !cupones.length;
+    let aviso = '';
+    if (cupon && cuponUsado(cupon.codigo)) { ponerCupon(null); aviso = USADO; }
+    const t = cuenta();
+    $('#cupon-entrada').hidden = !!cupon;
+    $('#cupon-ok').hidden = !cupon;
+    if (cupon) {
+      $('#cupon-nombre').textContent = cupon.codigo;
+      $('#cupon-texto').textContent = cupon.texto;
+      if (t.cupon) avisoCupon(cupon.nota, true);
+      else avisoCupon('Este cupón solo vale con envío por ' + cupon.envio + '. Elige ' + cupon.envio + ' en las opciones de envío.');
+    } else avisoCupon(aviso);
+    $('#l-subtotal').hidden = !t.desc;
+    $('#l-subtotal').lastElementChild.textContent = fmt(t.sub);
+    $('#l-cupon').hidden = !cupon;
+    $('#l-cupon').classList.toggle('falta', !!cupon && !t.cupon);
+    if (cupon) {
+      $('#l-cupon').firstElementChild.textContent = 'Cupón ' + cupon.codigo;
+      $('#l-cupon').lastElementChild.textContent = !t.cupon ? 'Elige envío por ' + cupon.envio : t.desc ? '−' + fmt(t.desc) : cupon.texto;
+    }
+    $('#total').textContent = fmt(t.total);
+  }
+  $('#cupon').addEventListener('submit', e => {
+    e.preventDefault();
+    const cod = limpiarCodigo($('#cupon-codigo').value);
+    if (!cod) { avisoCupon('Escribe tu código.'); return; }
+    const k = cupones.find(x => x.codigo === cod);
+    if (!k) { avisoCupon('Ese código no existe. Revisa cómo está escrito.'); return; }
+    if (cuponUsado(cod)) { avisoCupon(USADO); return; }
+    ponerCupon(k);
+    $('#cupon-codigo').value = '';
+    if (k.envio) {   // cupón de un envío en especial: se marca solo
+      const r = [...document.querySelectorAll('#envios input')].find(x => x.value === k.envio);
+      if (r) { r.checked = true; r.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    pintarCupon();
+    $('#cupon-quitar').focus();
+  });
+  $('#cupon-quitar').addEventListener('click', () => { ponerCupon(null); pintarCupon(); $('#cupon-codigo').focus(); });
+
   const drawer = $('#drawer');
   function pintarCarrito() {
     const ls = lineas();
@@ -1781,7 +1872,7 @@ html:has(.visor[open]){background:#100d0a}
     const vacio = !ls.length;
     ['#items', '#vaciar', '#datos', '#d-pie'].forEach(s => { $(s).hidden = vacio; });
     $('#d-vacio').hidden = !vacio;
-    $('#total').textContent = fmt(ls.reduce((s, l) => s + l.precio * l.cant, 0));
+    if (vacio) $('#cupon').hidden = true; else pintarCupon();
     $('#alerta').hidden = !!numWa;
   }
 
@@ -1819,14 +1910,17 @@ html:has(.visor[open]){background:#100d0a}
   $('#envios').innerHTML = '<legend>Opciones de envío</legend>' + envios.map(o =>
     `<label><input type="radio" name="envio" value="${esc(o)}"${datos.envio === o ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('');
   ['nombre', 'zona'].forEach(n => { if (typeof datos[n] === 'string') form.elements[n].value = datos[n]; });
-  form.addEventListener('input', () => escribir(CLAVE_DATOS, Object.fromEntries(new FormData(form))));
+  form.addEventListener('input', e => {
+    escribir(CLAVE_DATOS, Object.fromEntries(new FormData(form)));
+    if (e.target.name === 'envio') pintarCupon();
+  });
   form.addEventListener('submit', e => e.preventDefault());
 
   $('#enviar').addEventListener('click', () => {
     const ls = lineas(); if (!ls.length) return;
     const f = new FormData(form);
     const val = n => String(f.get(n) || '').trim();
-    const total = ls.reduce((s, l) => s + l.precio * l.cant, 0);
+    const t = cuenta();
     const msg = [
       'Hola' + (T.nombre ? ' ' + T.nombre : '') + ', quiero hacer este pedido:',
       '',
@@ -1835,11 +1929,14 @@ html:has(.visor[open]){background:#100d0a}
         return `${i + 1}. ${l.p.marca ? l.p.marca + ' - ' : ''}${l.p.nombre} (${nombrePres(l.p, l.pres)}${pack}) x${l.cant} = ${fmt(l.precio * l.cant)}`;
       }),
       '',
-      '*Total: ' + fmt(total) + '*',
+      ...(t.desc ? ['Subtotal: ' + fmt(t.sub)] : []),
+      ...(t.cupon ? [`Cupón ${t.cupon.codigo} (un solo uso): ${t.cupon.texto}${t.desc ? ' = −' + fmt(t.desc) : ''}`] : []),
+      '*Total: ' + fmt(t.total) + '*',
     ];
     const extra = [['Nombre', val('nombre')], ['Entrega en', val('zona')], ['Envío', val('envio')]].filter(x => x[1]);
     if (extra.length) msg.push('', ...extra.map(([k, v]) => k + ': ' + v));
     msg.push('', '¿Me confirman disponibilidad y forma de pago? ¡Gracias!');
+    if (t.cupon) escribir(CLAVE_USADOS, { ...leer(CLAVE_USADOS, {}), [t.cupon.codigo]: firma() });
     window.open(linkWa(msg.join('\n')), '_blank', 'noopener');
   });
 
