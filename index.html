@@ -265,6 +265,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 @keyframes pasar{0%{z-index:5;transform:rotate(-2deg)}48%{z-index:5;transform:translate(62%,-4%) rotate(13deg)}52%{z-index:1;transform:translate(62%,-4%) rotate(13deg)}100%{z-index:1;transform:translate(-7px,4px) rotate(-8deg)}}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e8dfd0}
 .foto-art{position:relative;display:block}
+/* Clip corto (tipo GIF) encima de la foto: aparece recién cuando ya se está moviendo */
+.foto-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.foto-video.lista{opacity:1}
 .ampliar{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(23,19,15,.62);color:#fff}
 .ampliar svg{width:15px;height:15px}
 .polaroid figcaption{padding:10px 4px 12px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
@@ -417,6 +420,8 @@ html:has(.visor[open]){background:#100d0a}
 .visor[open]{display:grid;place-items:center;animation:entra .25s ease}
 .visor figure{margin:0;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .visor img{display:block;width:auto;height:auto;max-width:calc(100vw - 28px);max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);border-radius:10px;background:#2a221a}
+.v-marco{position:relative;display:block}
+.v-marco .foto-video{border-radius:10px}
 .visor figcaption{min-height:50px;text-align:center;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
 .visor figcaption small{display:block;margin-top:4px;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--gold)}
 .visor .verificado{display:inline-block;width:15px;height:15px;margin-left:4px;vertical-align:-2px}
@@ -817,7 +822,7 @@ html:has(.visor[open]){background:#100d0a}
 <dialog class="visor" id="visor" aria-label="Foto completa">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar foto"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
   <button type="button" class="flecha ant" data-paso="-1" aria-label="Artista anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button>
-  <figure><img id="v-img" alt=""><figcaption id="v-pie" aria-live="polite"></figcaption></figure>
+  <figure><span class="v-marco"><img id="v-img" alt=""><video class="foto-video" id="v-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><figcaption id="v-pie" aria-live="polite"></figcaption></figure>
   <button type="button" class="flecha sig" data-paso="1" aria-label="Artista siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
 </dialog>
 
@@ -1098,19 +1103,25 @@ html:has(.visor[open]){background:#100d0a}
     return artistas.map((a, i) => `
       <figure class="polaroid" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver la foto completa de ${esc(a.nombre)}" data-artista="${i}" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
         <span class="cinta-adhesiva" aria-hidden="true"></span>
-        <span class="foto-art"><img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125"><span class="ampliar" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span></span>
+        <span class="foto-art"><img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125">${a.video ? `<video class="foto-video clip" data-src="${esc(a.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}<span class="ampliar" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span></span>
         <figcaption>${esc(a.nombre)}${a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : ''}</figcaption>
       </figure>`).join('');
   };
   // Al tocar una foto se abre completa (sin recortar); con las flechas o deslizando se pasa a la siguiente.
-  const visor = $('#visor');
+  const visor = $('#visor'), vVideo = $('#v-video');
   let enVisor = 0;
+  // Los clips van sin sonido y en bucle. Si el celular no los deja arrancar (ahorro de batería), se queda la foto.
+  const reproducir = v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); };
+  const soltarVideo = () => { vVideo.classList.remove('lista'); vVideo.pause(); vVideo.removeAttribute('src'); vVideo.load(); };
+  document.addEventListener('playing', e => { if (e.target.matches('.foto-video')) e.target.classList.add('lista'); }, true);
   const mostrarFoto = i => {
     enVisor = (i + artistas.length) % artistas.length;
     const a = artistas[enVisor], img = $('#v-img');
     img.removeAttribute('src');   // no dejar a la vista la foto anterior mientras carga la nueva
     img.src = a.completa || a.foto;
     img.alt = a.nombre + ' con Liel Parfum';
+    soltarVideo();
+    if (a.videoCompleto) { vVideo.src = a.videoCompleto; reproducir(vVideo); }
     $('#v-pie').innerHTML = esc(a.nombre) + (a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : '');
   };
   const abrirFoto = i => {
@@ -1131,7 +1142,7 @@ html:has(.visor[open]){background:#100d0a}
     visor.addEventListener('click', e => {
       const b = e.target.closest('[data-paso]');
       if (b) mostrarFoto(enVisor + +b.dataset.paso);
-      else if (!e.target.closest('img,figcaption')) visor.close();
+      else if (!e.target.closest('.v-marco,figcaption')) visor.close();
     });
     visor.addEventListener('keydown', e => {
       if (artistas.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) mostrarFoto(enVisor + (e.key === 'ArrowRight' ? 1 : -1));
@@ -1144,7 +1155,7 @@ html:has(.visor[open]){background:#100d0a}
       toque = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrarFoto(enVisor + (dx < 0 ? 1 : -1));
     });
-    visor.addEventListener('close', () => { if (history.state && history.state.visor) history.back(); });
+    visor.addEventListener('close', () => { soltarVideo(); if (history.state && history.state.visor) history.back(); });
     window.addEventListener('popstate', () => { if (visor.open) visor.close(); });
     $('#hero-artistas').innerHTML = `<div class="polaroids">${polaroids('eager')}</div>`;
     // En celular las fotos forman un mazo: la de arriba sale a la derecha y pasa atrás.
@@ -1155,9 +1166,13 @@ html:has(.visor[open]){background:#100d0a}
         mazo.push(primera);
         mazo.forEach((el, i) => { el.classList.remove('pasa'); el.dataset.pos = Math.min(i, 2); });
         primera.classList.add('pasa');
+        const clip = $('.clip.lista', mazo[0]);
+        if (clip) clip.currentTime = 0;   // el clip empieza desde el principio cuando le toca a su foto
       };
       const celular = matchMedia('(max-width:760px)');
-      setInterval(() => { if (celular.matches && !visor.open && !document.hidden) pasar(); }, 3400);
+      // Una foto con clip se queda un poco más arriba, para que alcance a verse completo.
+      const turno = () => setTimeout(() => { if (celular.matches && !visor.open && !document.hidden) pasar(); turno(); }, $('.clip.lista', mazo[0]) ? 5200 : 3400);
+      turno();
     }
   } else {
     $('#hero-artistas').hidden = true;
@@ -1842,6 +1857,18 @@ html:has(.visor[open]){background:#100d0a}
   }
   window.addEventListener('hashchange', ir);
   ir();
+
+  // Clips de los artistas: se cargan cuando la página ya está lista y solo se mueven mientras están a la vista.
+  const clips = document.querySelectorAll('.clip');
+  if (clips.length && 'IntersectionObserver' in window) {
+    const ver = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) return v.pause();
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      reproducir(v);
+    }), { threshold: .2 });
+    const empezar = () => clips.forEach(v => ver.observe(v));
+    if (document.readyState === 'complete') empezar(); else window.addEventListener('load', empezar, { once: true });
+  }
 })();
 </script>
 </body>
