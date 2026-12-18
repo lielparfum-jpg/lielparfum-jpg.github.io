@@ -149,18 +149,19 @@ const PRODUCTOS = [
 /* =====================================================================
    ARTISTAS QUE COLABORAN CON LIEL PARFUM
    ---------------------------------------------------------------------
-   Aparecen como fotos tipo polaroid en el apartado DECANTS.
+   Aparecen como fotos tipo polaroid en la portada y en el apartado DECANTS.
    nombre:   nombre del artista (o un título, como "Colaboraciones")
    usuario:  texto pequeño debajo del nombre (su @ de redes, por ejemplo)
    foto:     ruta a la foto vertical, por ejemplo "img/artistas/dekan.jpg"
+   completa: ruta a la foto sin recortar, que se abre al tocarla (si no la pones, se abre "foto")
    verificado: true = muestra el check azul de cuenta verificada junto al @
    Para agregar otro artista, copia un bloque { ... } y cambia sus datos.
    ===================================================================== */
 
 const ARTISTAS = [
-  { nombre: "Jhon LMS", usuario: "@jhonlmss", verificado: true, foto: "img/artistas/jhon-lms.jpg" },
-  { nombre: "Dekan", usuario: "@dekan.official_", verificado: true, foto: "img/artistas/dekan.jpg" },
-  { nombre: "Biem & Xvnder", usuario: "@_.biem · @xvnder12", verificado: true, foto: "img/artistas/biem-xvnder.jpg" },
+  { nombre: "Jhon LMS", usuario: "@jhonlmss", verificado: true, foto: "img/artistas/jhon-lms.jpg", completa: "img/artistas/completas/jhon-lms.jpg" },
+  { nombre: "Dekan", usuario: "@dekan.official_", verificado: true, foto: "img/artistas/dekan.jpg", completa: "img/artistas/completas/dekan.jpg" },
+  { nombre: "Biem & Xvnder", usuario: "@_.biem · @xvnder12", verificado: true, foto: "img/artistas/biem-xvnder.jpg", completa: "img/artistas/completas/biem-xvnder.jpg" },
 ];
 
 /* =====================================================================

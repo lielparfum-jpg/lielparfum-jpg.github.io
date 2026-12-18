@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 
 /* ---------- Portada ---------- */
 .hero{background:radial-gradient(120% 95% at 85% 35%,#3b2c1c 0%,var(--dark) 62%);color:var(--cream);overflow:hidden;scroll-margin-top:var(--alto-top)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;align-items:center;padding-top:30px;padding-bottom:40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px 40px;align-items:center;padding-top:30px;padding-bottom:40px}
 .hero .wrap.sin-artistas{grid-template-columns:1fr}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
 .hero h1{grid-column:1/-1;font-size:clamp(30px,3.6vw,44px);text-align:center}
@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 @keyframes oro{to{background-position:-200% 0}}
 /* Artistas en la portada: abanico en computadora; en celular, un mazo que va pasando */
 .hero-artistas{position:relative;z-index:1;min-width:0}
-.hero-artistas .polaroids{width:min(100%,520px);height:390px;margin:0 auto;--w:clamp(138px,17vw,190px);--k:.72}
+.hero-artistas .polaroids{width:min(100%,660px);height:clamp(320px,33vw,425px);margin:0 auto;--w:min(232px,38%);--k:.72}
 .hero-artistas .polaroid{color:var(--ink);text-align:center;box-shadow:0 18px 36px rgba(0,0,0,.45)}
 .hero-artistas .polaroid figcaption{font-size:clamp(16px,1.7vw,21px);white-space:nowrap}
 .hero-artistas .polaroid small{font-size:clamp(9.5px,1vw,12px);letter-spacing:-.01em}
@@ -162,6 +162,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .puntos button[aria-current="true"]{width:26px;background:var(--gold)}
 .foto img.flyer{mix-blend-mode:normal;object-fit:contain}
 .con-carrusel .sello{left:-108px;top:16px}
+@media (max-width:1100px){.con-carrusel .sello{left:-70px;top:-22px;width:96px;height:96px}.con-carrusel .sello-centro b{font-size:17px}.con-carrusel .sello-centro small{display:none}}
 /* Sello de envío gratis: el anillo de texto gira; el centro queda fijo */
 .sello{position:absolute;z-index:3;left:-58px;top:-62px;width:128px;height:128px;border-radius:50%;background:var(--gold);color:var(--dark);box-shadow:0 18px 34px rgba(0,0,0,.45);transform:rotate(-10deg);animation:sello-entra .7s cubic-bezier(.2,1.4,.4,1) .3s backwards;transition:transform .3s}
 .sello:hover{transform:rotate(-4deg) scale(1.06)}
@@ -258,17 +259,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .dec-artistas{position:relative;text-align:center}
 .dec-artistas .eyebrow{margin-bottom:14px}
 .polaroids{position:relative;height:440px;--w:196px;--k:1}
-.polaroid{position:absolute;left:calc((100% - var(--w)) * var(--x));top:calc(var(--y) * var(--k));width:var(--w);margin:0;padding:10px 10px 0;background:#fffdf8;border-radius:3px;box-shadow:0 16px 34px rgba(40,25,10,.25);z-index:var(--z);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:mecer 6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.7s);cursor:pointer;outline-offset:6px}
+.polaroid{position:absolute;left:calc((100% - var(--w)) * var(--x));top:calc(var(--y) * var(--k));width:var(--w);margin:0;padding:10px 10px 0;background:#fffdf8;border-radius:3px;box-shadow:0 16px 34px rgba(40,25,10,.25);z-index:var(--z);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:mecer 6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.7s);cursor:zoom-in;outline-offset:6px}
 .polaroid:hover,.polaroid:focus-visible{z-index:9;transform:rotate(0) scale(1.08);box-shadow:0 26px 50px rgba(40,25,10,.35);animation-play-state:paused}
 @keyframes mecer{50%{translate:0 -6px}}
 @keyframes pasar{0%{z-index:5;transform:rotate(-2deg)}48%{z-index:5;transform:translate(62%,-4%) rotate(13deg)}52%{z-index:1;transform:translate(62%,-4%) rotate(13deg)}100%{z-index:1;transform:translate(-7px,4px) rotate(-8deg)}}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e8dfd0}
+.foto-art{position:relative;display:block}
+.ampliar{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(23,19,15,.62);color:#fff}
+.ampliar svg{width:15px;height:15px}
 .polaroid figcaption{padding:10px 4px 12px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
 .polaroid small{display:block;margin-top:2px;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--gold-ink)}
 .polaroid small .verificado{display:inline-block;width:14px;height:14px;margin-left:3px;vertical-align:-2px}
 /* 4 o más artistas: tablero de fotos en filas (en vez del abanico) */
-.con-artistas .dec-intro{grid-template-columns:1fr 1.1fr}
-.con-artistas .polaroids:not(.muchas){--w:min(225px,38%);height:clamp(370px,39vw,500px)}
+.con-artistas .dec-intro{grid-template-columns:1fr 1.35fr}
+.con-artistas .polaroids:not(.muchas){--w:min(262px,39%);height:clamp(345px,37vw,480px)}
 .con-artistas .polaroids:not(.muchas) figcaption{font-size:clamp(17px,1.9vw,23px);white-space:nowrap}
 .con-artistas .polaroids:not(.muchas) small{font-size:clamp(9px,1vw,12px);letter-spacing:-.01em}
 .polaroids.muchas{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 12px;height:auto;padding:14px 0 6px}
@@ -407,6 +411,22 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
 .cerrar svg{width:20px;height:20px}
 .etq{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
 
+/* Foto completa de un artista */
+.visor{width:100%;height:100%;margin:0;background:rgba(15,12,9,.97);color:var(--cream)}
+html:has(.visor[open]){background:#100d0a}
+.visor[open]{display:grid;place-items:center;animation:entra .25s ease}
+.visor figure{margin:0;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.visor img{display:block;width:auto;height:auto;max-width:calc(100vw - 28px);max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);border-radius:10px;background:#2a221a}
+.visor figcaption{min-height:50px;text-align:center;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.visor figcaption small{display:block;margin-top:4px;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--gold)}
+.visor .verificado{display:inline-block;width:15px;height:15px;margin-left:4px;vertical-align:-2px}
+.visor .cerrar{color:var(--ink)}
+.visor .flecha{position:absolute;z-index:2;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink)}
+.visor .flecha:hover{background:#fff}
+.visor .flecha svg{width:22px;height:22px}
+.visor .ant{left:max(14px,calc(50% - 470px))}
+.visor .sig{right:max(14px,calc(50% - 470px))}
+
 .modal{width:min(920px,calc(100% - 24px));margin:auto}
 .modal[open]{animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}}
@@ -491,12 +511,14 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
 }
 @media (max-width:760px){
   /* Portada en celular: artistas y promoción lado a lado */
-  .hero .wrap{gap:12px 14px;padding-top:14px;padding-bottom:20px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) min(39vw,230px);gap:12px 14px;padding-top:12px;padding-bottom:18px}
   .hero h1{font-size:clamp(21px,6.3vw,30px);white-space:nowrap}
-  .hero-artistas .polaroids{--w:min(36vw,190px);width:100%;height:calc(var(--w) * 1.25 + 46px)}
+  .hero-artistas .polaroids{--w:min(44vw,230px);width:100%;height:calc(var(--w) * 1.25 + 48px)}
   .hero-artistas .polaroid{top:0;left:calc((100% - var(--w)) / 2);padding:6px 6px 0;transition:none}
-  .hero-artistas .polaroid figcaption{padding:5px 0 7px;font-size:17px;white-space:nowrap}
-  .hero-artistas .polaroid small{font-size:9px;letter-spacing:-.01em}
+  .hero-artistas .polaroid figcaption{padding:6px 0 8px;font-size:20px;white-space:nowrap}
+  .hero-artistas .polaroid small{font-size:10.5px;letter-spacing:-.01em}
+  .ampliar{right:6px;bottom:6px;width:26px;height:26px}
+  .ampliar svg{width:13px;height:13px}
   .hero-artistas .verificado{width:11px;height:11px;margin-left:2px}
   .hero-artistas .cinta-adhesiva{top:-8px;width:50px;height:16px}
   .hero-artistas .polaroid[data-pos="0"]{z-index:4;transform:rotate(-2deg)}
@@ -508,7 +530,7 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   .hero-botellas .grupo > svg:nth-child(1){width:44px}
   .hero-botellas .grupo > svg:nth-child(2){width:62px}
   .hero-botellas .grupo > svg:nth-child(3){width:40px}
-  .carrusel{width:min(41vw,230px)}
+  .carrusel{width:min(39vw,230px)}
   .slide{padding:2px;border-radius:18px}
   .slide-cara{border-radius:16px}
   .slide-info{display:block;padding:8px 8px 10px 11px}
@@ -520,10 +542,10 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   .slide-cinta{top:9px;right:-32px;width:104px;padding:4px 0;font-size:7.5px;letter-spacing:.14em}
   .puntos{margin-top:10px}
   .chispa{scale:.6}
-  .sello,.con-carrusel .sello{width:66px;height:66px;left:-38px;top:-14px}
+  .sello,.con-carrusel .sello{width:60px;height:60px;left:auto;right:-16px;top:auto;bottom:-34px}
   .sello .anillo text{font-size:15px}
   .sello-centro{inset:22%}
-  .sello-centro b{font-size:12.5px}
+  .sello-centro b,.con-carrusel .sello-centro b{font-size:11.5px}
   .sello-centro small{display:none}
   .hero-botellas .tile{border-radius:14px}
   .hero-botellas .tile:nth-child(1),.hero-botellas .tile:nth-child(3){width:56px}
@@ -551,12 +573,14 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   .dec-tamanos{gap:22px}
   .polaroids{height:340px;--w:146px;--k:.74}
   .con-artistas .dec-intro{grid-template-columns:1fr}
-  .con-artistas .polaroids:not(.muchas){--w:min(150px,38%);height:300px}
   /* En celular: fila que se desliza con el dedo */
-  .polaroids.muchas{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:14px;margin:0 -20px;padding:22px 20px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .polaroids.muchas::-webkit-scrollbar{display:none}
-  .polaroids.muchas .polaroid{flex:0 0 44%;width:auto;max-width:none;scroll-snap-align:center}
-  .polaroids.muchas .polaroid figcaption{font-size:18px}
+  .con-artistas .polaroids{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:14px;margin:0 -20px -18px;padding:22px 24px 44px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .con-artistas .polaroids:not(.muchas){height:auto}
+  .con-artistas .polaroids::-webkit-scrollbar{display:none}
+  .con-artistas .polaroids .polaroid{position:relative;left:auto;top:auto;flex:0 0 min(60%,260px);width:auto;max-width:none;scroll-snap-align:center;transform:rotate(calc(var(--r) * .4));box-shadow:0 10px 22px rgba(40,25,10,.22)}
+  .con-artistas .polaroids:not(.muchas) figcaption,.polaroids.muchas .polaroid figcaption{font-size:23px}
+  .con-artistas .polaroids:not(.muchas) small{font-size:12px}
+  .visor .flecha{top:auto;bottom:20px;translate:none;width:46px;height:46px}
   .polaroid{padding:7px 7px 0}
   .polaroid figcaption{font-size:18px;padding:7px 2px 9px}
   .polaroid small{font-size:10.5px}
@@ -636,6 +660,8 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
   <symbol id="i-bolsa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
   <symbol id="i-buscar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-ampliar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></g></symbol>
 </svg>
@@ -787,6 +813,13 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
 </footer>
 
 <a class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<dialog class="visor" id="visor" aria-label="Foto completa">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar foto"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <button type="button" class="flecha ant" data-paso="-1" aria-label="Artista anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button>
+  <figure><img id="v-img" alt=""><figcaption id="v-pie" aria-live="polite"></figcaption></figure>
+  <button type="button" class="flecha sig" data-paso="1" aria-label="Artista siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+</dialog>
 
 <dialog class="modal" id="modal" aria-labelledby="m-nombre">
   <div class="caja">
@@ -1063,18 +1096,60 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
   const polaroids = carga => {
     const n = artistas.length, giros = [-8, 4, -3, 9, -5], alturas = n === 1 ? [10] : [74, 0, 88, 24, 56];
     return artistas.map((a, i) => `
-      <figure class="polaroid" tabindex="0" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
+      <figure class="polaroid" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver la foto completa de ${esc(a.nombre)}" data-artista="${i}" data-pos="${Math.min(i, 2)}" style="--i:${i};--x:${n > 1 ? (i / (n - 1)).toFixed(3) : .5};--y:${alturas[i % 5]}px;--r:${giros[i % 5]}deg;--z:${i + 1}">
         <span class="cinta-adhesiva" aria-hidden="true"></span>
-        <img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125">
+        <span class="foto-art"><img src="${esc(a.foto)}" alt="${esc(a.nombre)} con Liel Parfum" loading="${carga}" decoding="async" width="900" height="1125"><span class="ampliar" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span></span>
         <figcaption>${esc(a.nombre)}${a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : ''}</figcaption>
       </figure>`).join('');
   };
+  // Al tocar una foto se abre completa (sin recortar); con las flechas o deslizando se pasa a la siguiente.
+  const visor = $('#visor');
+  let enVisor = 0;
+  const mostrarFoto = i => {
+    enVisor = (i + artistas.length) % artistas.length;
+    const a = artistas[enVisor], img = $('#v-img');
+    img.removeAttribute('src');   // no dejar a la vista la foto anterior mientras carga la nueva
+    img.src = a.completa || a.foto;
+    img.alt = a.nombre + ' con Liel Parfum';
+    $('#v-pie').innerHTML = esc(a.nombre) + (a.usuario ? `<small>${esc(a.usuario)}${a.verificado ? check : ''}</small>` : '');
+  };
+  const abrirFoto = i => {
+    mostrarFoto(i);
+    visor.querySelectorAll('.flecha').forEach(b => { b.hidden = artistas.length < 2; });
+    if (visor.open) return;
+    visor.showModal();
+    history.pushState({ visor: true }, '');   // el botón "atrás" del celular cierra la foto
+  };
   if (artistas.length) {
+    document.addEventListener('click', e => {
+      const foto = e.target.closest('.polaroid');
+      if (foto) abrirFoto(+foto.dataset.artista);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.target.matches('.polaroid') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirFoto(+e.target.dataset.artista); }
+    });
+    visor.addEventListener('click', e => {
+      const b = e.target.closest('[data-paso]');
+      if (b) mostrarFoto(enVisor + +b.dataset.paso);
+      else if (!e.target.closest('img,figcaption')) visor.close();
+    });
+    visor.addEventListener('keydown', e => {
+      if (artistas.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) mostrarFoto(enVisor + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    let toque = null;
+    visor.addEventListener('touchstart', e => { toque = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    visor.addEventListener('touchend', e => {
+      if (!toque || artistas.length < 2) return;
+      const dx = e.changedTouches[0].clientX - toque[0], dy = e.changedTouches[0].clientY - toque[1];
+      toque = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrarFoto(enVisor + (dx < 0 ? 1 : -1));
+    });
+    visor.addEventListener('close', () => { if (history.state && history.state.visor) history.back(); });
+    window.addEventListener('popstate', () => { if (visor.open) visor.close(); });
     $('#hero-artistas').innerHTML = `<div class="polaroids">${polaroids('eager')}</div>`;
     // En celular las fotos forman un mazo: la de arriba sale a la derecha y pasa atrás.
     const mazo = [...document.querySelectorAll('#hero-artistas .polaroid')];
     if (mazo.length > 1) {
-      let pausa = false;
       const pasar = () => {
         const primera = mazo.shift();
         mazo.push(primera);
@@ -1082,8 +1157,7 @@ dialog::backdrop{background:rgba(23,19,15,.55)}
         primera.classList.add('pasa');
       };
       const celular = matchMedia('(max-width:760px)');
-      setInterval(() => { if (celular.matches && !pausa && !document.hidden) pasar(); }, 3400);
-      $('#hero-artistas').addEventListener('click', () => { if (celular.matches) { pasar(); pausa = true; setTimeout(() => { pausa = false; }, 6000); } });
+      setInterval(() => { if (celular.matches && !visor.open && !document.hidden) pasar(); }, 3400);
     }
   } else {
     $('#hero-artistas').hidden = true;
