@@ -231,6 +231,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
 .precio b{font-weight:600}
 .btn-mini{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
 .btn-mini:hover{background:var(--ink);color:#fff}
+a.btn-mini{display:inline-block;text-align:center;color:var(--ink);text-decoration:none}
+a.btn-mini:hover{color:#fff}
+.por-confirmar{font-size:13.5px;color:var(--muted);white-space:normal}
+.btn-consultar{margin-top:24px}
+.tamano.fijo{cursor:default}
 .btn-mini:disabled{border-color:var(--line);color:var(--muted);background:transparent;cursor:not-allowed}
 .vacio{text-align:center;padding:48px 20px;color:var(--muted)}
 
@@ -872,7 +877,8 @@ html:has(.visor[open]){background:#100d0a}
         <div class="tamanos" id="m-tamanos" role="radiogroup" aria-labelledby="m-tamanos-etq"></div>
       </div>
       <p class="stock-nota" id="m-stock" hidden></p>
-      <div class="compra">
+      <a class="btn btn-wa btn-consultar" id="m-consultar" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar precio por WhatsApp</a>
+      <div class="compra" id="m-compra">
         <div class="stepper">
           <button type="button" id="m-menos" aria-label="Uno menos">−</button>
           <output id="m-cant" aria-label="Cantidad">1</output>
@@ -965,12 +971,12 @@ html:has(.visor[open]){background:#100d0a}
     // stock: vacío = sin control; número = unidades disponibles (0 = agotado)
     const st = typeof p.stock === 'string' ? p.stock.trim() : p.stock;
     const stock = st === '' || st == null || !isFinite(Number(st)) ? null : Math.max(0, Math.floor(Number(st)));
-    const pres = (Array.isArray(p.presentaciones) ? p.presentaciones : [])
-      .filter(x => x && x.precio !== '' && isFinite(Number(x.precio)))
-      .map(x => {
-        const ml = String(x.ml == null ? '' : x.ml).trim();
-        return { etiqueta: /^\d+([.,]\d+)?$/.test(ml) ? ml + ' ml' : (ml || 'Único'), precio: Number(x.precio) };
-      });
+    const conPrecio = x => x.precio !== '' && x.precio != null && isFinite(Number(x.precio));
+    const tam = x => { const ml = String(x.ml == null ? '' : x.ml).trim(); return /^\d+([.,]\d+)?$/.test(ml) ? ml + ' ml' : (ml || 'Único'); };
+    const todas = (Array.isArray(p.presentaciones) ? p.presentaciones : []).filter(Boolean);
+    const pres = todas.filter(conPrecio).map(x => ({ etiqueta: tam(x), precio: Number(x.precio) }));
+    // Perfume sin ningún precio todavía: no se agota, se consulta por WhatsApp.
+    const agotado = !!p.agotado || stock === 0 || (!pres.length && (tipo !== 'perfume' || !todas.length));
     let id = ({ decant: 'decant-', promo: 'promo-' }[tipo] || '') + (slug((p.marca || '') + ' ' + (p.nombre || '')) || tipo + '-' + (i + 1));
     while (usados.has(id)) id += '-' + (i + 1);
     usados.add(id);
@@ -989,7 +995,9 @@ html:has(.visor[open]){background:#100d0a}
       color: /^#[0-9a-f]{3,8}$/i.test(p.color || '') ? p.color : '#a8834a',
       etiqueta: p.etiqueta || '',
       stock,
-      agotado: !!p.agotado || !pres.length || stock === 0,
+      agotado,
+      consultar: !agotado && !pres.length,
+      sinPrecio: todas.filter(x => !conPrecio(x)).map(tam),
       forma: tipo === 'decant' ? 3 : hash(id) % 3,
     };
   }
@@ -1012,6 +1020,7 @@ html:has(.visor[open]){background:#100d0a}
     });
     return o;
   });
+  const consultaPrecio = p => linkWa(`Hola, me interesa el perfume ${(p.marca + ' ' + p.nombre).trim()}${p.sinPrecio.length ? ' (' + p.sinPrecio.join(', ') + ')' : ''}. ¿Qué precio tiene?`);
   const porId = Object.fromEntries(productos.concat(decants, promos).map(p => [p.id, p]));
   // "100 ml" para perfumes, "Decant 5 ml" para decants, "4 decants de 3 ml" para packs
   const esPack = p => p.tipo === 'promo' || p.tipo === 'combo';
@@ -1547,10 +1556,11 @@ html:has(.visor[open]){background:#100d0a}
   // ---------- Secciones con filtros (perfumes y decants) ----------
   function filtrar(lista, est) {
     const terminos = plano(est.q).split(/\s+/).filter(Boolean);
+    const grupo = p => p.agotado ? 2 : p.consultar ? 1 : 0;   // primero los que tienen precio, al final los agotados
     const orden = {
-      'destacados': (a, b) => (a.agotado - b.agotado) || (a.i - b.i),
-      'precio-asc': (a, b) => (a.agotado - b.agotado) || (a.desde - b.desde),
-      'precio-desc': (a, b) => (a.agotado - b.agotado) || (b.desde - a.desde),
+      'destacados': (a, b) => (grupo(a) - grupo(b)) || (a.i - b.i),
+      'precio-asc': (a, b) => (grupo(a) - grupo(b)) || (a.desde - b.desde),
+      'precio-desc': (a, b) => (grupo(a) - grupo(b)) || (b.desde - a.desde),
       'nombre': (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
     }[est.orden];
     return lista.filter(p => {
@@ -1564,12 +1574,13 @@ html:has(.visor[open]){background:#100d0a}
 
   function tarjeta(p) {
     const varias = p.pres.length > 1;
-    const precio = p.pres.length ? (varias ? `<small>desde</small> <b>${fmt(p.desde)}</b>` : `<b>${fmt(p.desde)}</b>`) : '';
+    const precio = p.consultar ? '<span class="por-confirmar">Precio por confirmar</span>' : p.pres.length ? (varias ? `<small>desde</small> <b>${fmt(p.desde)}</b>` : `<b>${fmt(p.desde)}</b>`) : '';
     const tag = p.agotado ? '<span class="tag agotado">Agotado</span>'
       : pocas(p) ? `<span class="tag poco">${p.stock === 1 ? 'Última unidad' : 'Quedan ' + p.stock}</span>`
       : (p.etiqueta ? `<span class="tag">${esc(p.etiqueta)}</span>` : '');
     const boton = p.agotado
       ? '<button type="button" class="btn-mini" disabled>Agotado</button>'
+      : p.consultar ? `<a class="btn-mini" href="${esc(consultaPrecio(p))}" target="_blank" rel="noopener" aria-label="Consultar el precio de ${esc(p.nombre)} por WhatsApp">Consultar</a>`
       : `<button type="button" class="btn-mini" data-agregar="${p.id}">${varias ? 'Elegir tamaño' : 'Agregar'}</button>`;
     return `<article class="card${p.agotado ? ' es-agotado' : ''}" style="--c:${p.color}">
       <button type="button" class="card-abrir" data-abrir="${p.id}">
@@ -1667,8 +1678,13 @@ html:has(.visor[open]){background:#100d0a}
     $('#m-notas').innerHTML = filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('#m-notas').hidden = !filas.length;
     $('#m-tamanos').innerHTML = p.pres.map((x, i) =>
-      `<button type="button" class="tamano" role="radio" data-i="${i}"><span>${esc(x.etiqueta)}</span><small>${fmt(x.precio)}</small></button>`).join('');
-    $('#m-tamanos-bloque').hidden = !p.pres.length;
+      `<button type="button" class="tamano" role="radio" data-i="${i}"><span>${esc(x.etiqueta)}</span><small>${fmt(x.precio)}</small></button>`).join('')
+      || p.sinPrecio.map(t => `<span class="tamano fijo"><span>${esc(t)}</span><small>Precio por confirmar</small></span>`).join('');
+    $('#m-tamanos-bloque').hidden = !p.pres.length && !p.sinPrecio.length;
+    $('#m-compra').hidden = p.consultar;
+    $('#m-consultar').hidden = !p.consultar;
+    $('#m-wa').hidden = p.consultar;
+    if (p.consultar) $('#m-consultar').href = consultaPrecio(p);
     $('#m-wa').href = linkWa(`Hola, me interesa ${p.tipo === 'decant' ? 'el decant de' : 'el perfume'} ${(p.marca + ' ' + p.nombre).trim()}. ¿Está disponible?`);
     $('#m-compartir span').textContent = 'Compartir';
     actualizarDetalle();
@@ -1679,7 +1695,7 @@ html:has(.visor[open]){background:#100d0a}
 
   function actualizarDetalle() {
     const p = actual;
-    document.querySelectorAll('#m-tamanos .tamano').forEach((b, i) => {
+    document.querySelectorAll('#m-tamanos .tamano[data-i]').forEach((b, i) => {
       b.setAttribute('aria-checked', i === sel);
       b.tabIndex = i === sel ? 0 : -1;
     });
@@ -1691,7 +1707,7 @@ html:has(.visor[open]){background:#100d0a}
     $('#m-mas').disabled = p.agotado || cant >= max;
     const btn = $('#m-agregar');
     btn.disabled = p.agotado || disp <= 0;
-    btn.textContent = p.agotado ? 'Agotado' : disp <= 0 ? 'Ya está en tu carrito' : 'Agregar al carrito · ' + fmt(p.pres[sel].precio * cant);
+    btn.textContent = p.agotado || !p.pres.length ? 'Agotado' : disp <= 0 ? 'Ya está en tu carrito' : 'Agregar al carrito · ' + fmt(p.pres[sel].precio * cant);
     let nota = '';
     if (!p.agotado && p.stock != null) {
       if (disp <= 0) nota = msgTope(p) + '.';
@@ -1702,7 +1718,7 @@ html:has(.visor[open]){background:#100d0a}
   }
 
   $('#m-tamanos').addEventListener('click', e => {
-    const b = e.target.closest('.tamano'); if (!b) return;
+    const b = e.target.closest('.tamano[data-i]'); if (!b) return;
     sel = Number(b.dataset.i); actualizarDetalle();
   });
   $('#m-tamanos').addEventListener('keydown', e => {
@@ -1716,7 +1732,7 @@ html:has(.visor[open]){background:#100d0a}
   $('#m-menos').addEventListener('click', () => { cant = Math.max(1, cant - 1); actualizarDetalle(); });
   $('#m-mas').addEventListener('click', () => { cant += 1; actualizarDetalle(); });
   $('#m-agregar').addEventListener('click', () => {
-    if (!actual || actual.agotado) return;
+    if (!actual || actual.agotado || actual.consultar) return;
     const p = actual, x = p.pres[sel], n = cant;
     modal.close();
     agregar(p.id, x.etiqueta, n);
