@@ -173,7 +173,7 @@ const PRODUCTOS = [
     descripcion: "Elegante y fácil de usar: manzana y bergamota al inicio, canela en el centro y un fondo suave de vainilla y almizcle.",
     notas: { salida: "Manzana, bergamota", corazon: "Canela, notas amaderadas", fondo: "Vainilla, almizcle" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 125 },
     ],
     imagen: "img/hayaati.jpg",
     color: "#1f1f21",
@@ -189,7 +189,7 @@ const PRODUCTOS = [
     descripcion: "Dulce, frutal y muy llamativo. Melón y piña sobre ámbar y vainilla, en su frasco dorado.",
     notas: { salida: "Bergamota, notas verdes", corazon: "Melón, piña, ámbar, notas dulces", fondo: "Vainilla, almizcle, maderas" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 120, precio: 210 },
     ],
     imagen: "img/amber-oud-gold-edition.jpg",
     color: "#c79a5b",
@@ -205,7 +205,7 @@ const PRODUCTOS = [
     descripcion: "Cítricos y piña con un toque de caramelo y lavanda, sobre un fondo de ámbar y maderas. En un frasco turquesa con corona dorada.",
     notas: { salida: "Naranja, piña, bergamota, limón", corazon: "Lavanda, caramelo, geranio, ylang-ylang", fondo: "Ámbar, almizcle, cedro, vetiver" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 190 },
     ],
     imagen: "img/eter-arabian-sky.jpg",
     color: "#1f9fa0",
@@ -221,7 +221,7 @@ const PRODUCTOS = [
     descripcion: "El Khamrah original: canela, dátiles y praliné sobre vainilla y haba tonka. Cálido, dulce y envolvente.",
     notas: { salida: "Canela, nuez moscada, bergamota", corazon: "Dátiles, praliné, nardo", fondo: "Vainilla, haba tonka, mirra, benjuí, akigalawood" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 130 },
     ],
     imagen: "img/khamrah.jpg",
     color: "#b8691f",
@@ -237,7 +237,7 @@ const PRODUCTOS = [
     descripcion: "El Hawas original: manzana y canela con notas acuáticas y un fondo de ámbar gris. Fresco, dulce y muy versátil.",
     notas: { salida: "Bergamota, manzana, canela, limón", corazon: "Notas acuáticas, ciruela, azahar, cardamomo", fondo: "Ámbar gris, almizcle, madera flotante, pachulí" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/hawas-for-him.jpg",
     color: "#9b7fd1",
@@ -253,7 +253,7 @@ const PRODUCTOS = [
     descripcion: "Mandarina, canela y lavanda sobre un fondo de vainilla, haba tonka e incienso. Intenso y elegante, con su busto negro y dorado.",
     notas: { salida: "Mandarina, canela, lavanda", corazon: "Iris, ciprés, benjuí", fondo: "Vainilla, haba tonka, pachulí, cedro, incienso, ámbar" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 155 },
     ],
     imagen: "img/his-confession.jpg",
     color: "#2a2724",
@@ -269,7 +269,7 @@ const PRODUCTOS = [
     descripcion: "Vainilla y ámbar con iris, especias y un toque de cuero. Cálido y seductor, ideal para la noche.",
     notas: { salida: "Ámbar, vainilla", corazon: "Iris, especias, notas orientales", fondo: "Vainilla, cuero, jazmín" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/odyssey-homme.jpg",
     color: "#1e1e1f",
@@ -285,7 +285,7 @@ const PRODUCTOS = [
     descripcion: "La versión plateada de Hawas: durazno, mango y maracuyá con notas acuáticas, sobre un fondo suave de almizcle y vainilla.",
     notas: { salida: "Durazno, frutas amarillas, naranja dulce", corazon: "Maracuyá, mango, notas acuáticas", fondo: "Almizcle, ámbar, vainilla" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 155 },
     ],
     imagen: "img/hawas-chrome.jpg",
     color: "#9a9ca0",
@@ -301,7 +301,7 @@ const PRODUCTOS = [
     descripcion: "Lavanda y cardamomo con pimienta negra, sobre incienso, vainilla y haba tonka. Intenso y con carácter.",
     notas: { salida: "Lavanda, cardamomo, notas aromáticas", corazon: "Pimienta negra, especias", fondo: "Incienso, pachulí, vainilla, haba tonka" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/tag-him-uomo-rosso.jpg",
     color: "#c9201d",
@@ -317,7 +317,7 @@ const PRODUCTOS = [
     descripcion: "Canela y flores blancas sobre vainilla y haba tonka. Femenino, cálido y sofisticado, con su busto blanco y dorado.",
     notas: { salida: "Canela, mystikal", corazon: "Nardo, jazmín, incienso", fondo: "Vainilla, haba tonka, almizcle" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 155 },
     ],
     imagen: "img/her-confession.jpg",
     color: "#cfb27a",
@@ -333,7 +333,7 @@ const PRODUCTOS = [
     descripcion: "Frutos rojos y naranja con malvavisco y flores blancas, sobre vainilla y almizcle. Dulce, juvenil y alegre.",
     notas: { salida: "Frutos rojos, naranja", corazon: "Malvavisco, lirio de los valles, jazmín", fondo: "Vainilla, almizcle, musgo" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 130 },
     ],
     imagen: "img/now-women.jpg",
     color: "#e09aa4",
@@ -349,7 +349,7 @@ const PRODUCTOS = [
     descripcion: "Durazno y lichi con azahar y peonía, sobre un fondo suave de almizcle y vainilla. Fresco, floral y delicado.",
     notas: { salida: "Durazno, mandarina, bergamota, lichi", corazon: "Azahar, peonía, vetiver", fondo: "Ambroxan, almizcle, vainilla, musgo de roble" },
     presentaciones: [
-      { ml: 80, precio: "" },
+      { ml: 80, precio: 158 },
     ],
     imagen: "img/mystique-bouquet.jpg",
     color: "#1f7a4d",
@@ -365,7 +365,7 @@ const PRODUCTOS = [
     descripcion: "Manzana roja, lichi y ciruela sobre un fondo de vainilla y pachulí. Jugoso, dulce y con mucha presencia.",
     notas: { salida: "Manzana, lichi, rosa", corazon: "Ciruela, jazmín", fondo: "Vainilla, pachulí, musgo" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/badee-al-oud-sublime.jpg",
     color: "#a3172a",
@@ -381,7 +381,7 @@ const PRODUCTOS = [
     descripcion: "Azafrán y bergamota con un corazón de licor y canela, sobre benjuí, haba tonka y ámbar. Profundo y adictivo.",
     notas: { salida: "Bergamota, azafrán", corazon: "Licor, canela", fondo: "Benjuí, haba tonka, ámbar" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 140 },
     ],
     imagen: "img/teriaq-intense.jpg",
     color: "#b98f3e",
@@ -397,7 +397,7 @@ const PRODUCTOS = [
     descripcion: "Como una malteada: cereza y frutos silvestres con vainilla y flores blancas. Dulce, divertido y en un frasco único.",
     notas: { salida: "Cereza, frutos silvestres, bergamota, naranja", corazon: "Vainilla, flores blancas, rosa", fondo: "Notas atalcadas, ámbar, almizcle" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 170 },
     ],
     imagen: "img/yum-yum.jpg",
     color: "#d46aa6",
@@ -413,7 +413,7 @@ const PRODUCTOS = [
     descripcion: "La Yara rosada: orquídea, frutas tropicales y vainilla cremosa. Dulce, atalcada y muy femenina.",
     notas: { salida: "Orquídea, heliotropo, mandarina", corazon: "Acorde gourmand, frutas tropicales", fondo: "Vainilla, almizcle, sándalo" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/yara.jpg",
     color: "#e8a3ae",
@@ -429,7 +429,7 @@ const PRODUCTOS = [
     descripcion: "La versión más golosa de Yara: caramelo de fresa y grosella negra con gardenia, sobre vainilla y almizcle.",
     notas: { salida: "Grosella negra, mandarina verde", corazon: "Caramelo de fresa, gardenia", fondo: "Vainilla, almizcle, ámbar, sándalo" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/yara-candy.jpg",
     color: "#f04a72",
@@ -445,7 +445,7 @@ const PRODUCTOS = [
     descripcion: "La versión marrón de Asad: pimienta rosa y lavanda con cacao, sobre vainilla bourbon, vetiver y ámbar.",
     notas: { salida: "Pimienta rosa, lavanda, ciruela mirabel", corazon: "Cacao, davana, nuez moscada", fondo: "Vainilla bourbon, vetiver, ámbar" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/asad-bourbon.jpg",
     color: "#7a4434",
@@ -461,7 +461,7 @@ const PRODUCTOS = [
     descripcion: "Melón, piña y cítricos en un aroma fresco y dulce, sobre almizcle y vainilla. Perfecto para el calor.",
     notas: { salida: "Bergamota, mandarina, notas verdes", corazon: "Melón, piña, grosella negra, ámbar", fondo: "Almizcle, vainilla, gálbano, petitgrain" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 210 },
     ],
     imagen: "img/amber-oud-aqua-dubai.jpg",
     color: "#1695c4",
@@ -477,7 +477,7 @@ const PRODUCTOS = [
     descripcion: "La versión más intensa de Hawas: piña y pomelo con pachulí y cedro, sobre musgo de roble y ámbar.",
     notas: { salida: "Bergamota, piña, pomelo", corazon: "Pachulí, cedro, jazmín", fondo: "Musgo de roble, maderas, ámbar" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 160 },
     ],
     imagen: "img/hawas-black.jpg",
     color: "#1c1a1b",
@@ -493,7 +493,7 @@ const PRODUCTOS = [
     descripcion: "Limpio y energizante: pomelo, menta y lavanda sobre un fondo de ciprés. Perfecto para el día.",
     notas: { salida: "Pomelo, naranja, artemisa", corazon: "Lavanda, menta", fondo: "Ciprés, pachulí, ambroxan" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 140 },
     ],
     imagen: "img/odyssey-aqua.jpg",
     color: "#1f9a5a",
@@ -509,7 +509,7 @@ const PRODUCTOS = [
     descripcion: "La versión más fresca de Hawas: manzana, cítricos y anís estrellado. Ideal para el calor y el día a día.",
     notas: { salida: "Manzana, bergamota, limón, anís estrellado", corazon: "Ciruela, azahar, cardamomo", fondo: "Musgo, almizcle, madera flotante, ámbar" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 155 },
     ],
     imagen: "img/hawas-ice.jpg",
     color: "#3b3f78",
