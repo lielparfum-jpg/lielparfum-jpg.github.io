@@ -936,7 +936,11 @@ html:has(.visor[open]){background:#100d0a}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="productos.js"></script>
+<script>
+  // Pide siempre la versión más reciente de productos.js (precios, stock, perfumes nuevos):
+  // sin esto, el navegador del cliente podía mostrar la copia guardada de hace unos minutos.
+  document.write('<script src="productos.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');
+</script>
 <script>
 (function () {
   'use strict';
