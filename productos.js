@@ -285,7 +285,7 @@ const PRODUCTOS = [
     descripcion: "La Yara blanca: jazmín y durazno con caramelo y ámbar, sobre sándalo y pachulí. Dulce, suave y femenina.",
     notas: { salida: "Jazmín, durazno", corazon: "Caramelo, ámbar", fondo: "Sándalo, pachulí" },
     presentaciones: [
-      { ml: 100, precio: "" },
+      { ml: 100, precio: 135 },
     ],
     imagen: "img/yara-moi.jpg",
     color: "#cdb06a",
