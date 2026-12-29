@@ -779,6 +779,11 @@ const DECANTS = [
   },
   { perfume: "Odyssey Aqua" },
   { perfume: "Khamrah Qahwa" },
+  { perfume: "9PM Night Out" },
+  { perfume: "Wolf" },
+  { perfume: "Nava Sol" },
+  { perfume: "Cedrus Blanc" },
+  { perfume: "Aquatica" },
 ];
 
 /* =====================================================================
